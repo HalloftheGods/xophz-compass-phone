@@ -379,11 +379,39 @@ class Xophz_Compass_Phone_Auth_Rest {
 				$counter++;
 			}
 
+			if ( class_exists( 'Xophz_Compass_Age_Gate' ) ) {
+				$age_check = Xophz_Compass_Age_Gate::validate_request( $request );
+				if ( is_wp_error( $age_check ) ) {
+					return $age_check;
+				}
+			} else {
+				$year  = (int) ( $request->get_param( 'birth_year' ) ?? $request->get_param( 'birthYear' ) ?? 0 );
+				$month = (int) ( $request->get_param( 'birth_month' ) ?? $request->get_param( 'birthMonth' ) ?? 0 );
+				$now_y = (int) gmdate( 'Y' );
+				$now_m = (int) gmdate( 'n' );
+				$now_d = (int) gmdate( 'j' );
+				if ( $year < 1900 || $year > $now_y || $month < 1 || $month > 12 ) {
+					return new WP_Error( 'age_gate_required', 'Please enter your date of birth to continue.', array( 'status' => 400, 'requires_age_gate' => true ) );
+				}
+				$last_day = (int) gmdate( 't', gmmktime( 0, 0, 0, $month, 1, $year ) );
+				$age      = $now_y - $year - ( ( $now_m < $month || ( $now_m === $month && $now_d < $last_day ) ) ? 1 : 0 );
+				if ( $age < 13 ) {
+					return new WP_Error( 'age_gate_ineligible', 'We are unable to complete registration at this time.', array( 'status' => 403, 'ineligible' => true ) );
+				}
+			}
+
 			$random_password = wp_generate_password( 24, true, true );
 			$user_id = wp_create_user( $username, $random_password, $email );
 
 			if ( is_wp_error( $user_id ) ) {
 				return new WP_Error( 'user_creation_failed', 'Failed to create user account: ' . $user_id->get_error_message(), array( 'status' => 500 ) );
+			}
+
+			if ( class_exists( 'Xophz_Compass_Age_Gate' ) ) {
+				Xophz_Compass_Age_Gate::record_verification( (int) $user_id );
+			} else {
+				update_user_meta( $user_id, '_xophz_age_verified_at', gmdate( 'c' ) );
+				update_user_meta( $user_id, '_xophz_age_verified_min', 13 );
 			}
 
 			$user = get_user_by( 'id', $user_id );
