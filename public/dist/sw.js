@@ -110,34 +110,34 @@ define(['./workbox-619edae6'], (function (workbox) { 'use strict';
     "url": "webfonts/fa-brands-400.svg",
     "revision": "5bfa00172e97473860a96f18b340f3f5"
   }, {
-    "url": "assets/zap-DNRjKGos.js",
+    "url": "assets/zap-BJpGbong.js",
     "revision": null
   }, {
-    "url": "assets/user-plus-DnBfTvSI.js",
+    "url": "assets/user-plus-SKwNUxy1.js",
     "revision": null
   }, {
-    "url": "assets/useQuestbookStore-D1TGWD7m.js",
+    "url": "assets/useQuestbookStore-2GsRixL3.js",
     "revision": null
   }, {
-    "url": "assets/useQuestbookClientStore-ssFKpEvG.js",
+    "url": "assets/useQuestbookClientStore-DG1E4h7X.js",
     "revision": null
   }, {
-    "url": "assets/search-DeHB7uiU.js",
+    "url": "assets/search-CVtpWSL2.js",
     "revision": null
   }, {
-    "url": "assets/message-square-iw8sCqmh.js",
+    "url": "assets/message-square-C39L3U0q.js",
+    "revision": null
+  }, {
+    "url": "assets/index-wVtHDGF9.js",
     "revision": null
   }, {
     "url": "assets/index-DW4UYJCm.css",
     "revision": null
   }, {
-    "url": "assets/index-D2rZqg1R.js",
+    "url": "assets/inbox-Bllckp0k.js",
     "revision": null
   }, {
-    "url": "assets/inbox-C3E-UWt-.js",
-    "revision": null
-  }, {
-    "url": "assets/folder-lock-AReW03FY.js",
+    "url": "assets/folder-lock-CXwuPZft.js",
     "revision": null
   }, {
     "url": "assets/fa-solid-900-zJJCaBLX.svg",
@@ -173,22 +173,22 @@ define(['./workbox-619edae6'], (function (workbox) { 'use strict';
     "url": "assets/debug-DxLV1sTV.js",
     "revision": null
   }, {
-    "url": "assets/credit-card-BfqNGiaG.js",
+    "url": "assets/credit-card-BXcaGofW.js",
     "revision": null
   }, {
-    "url": "assets/createLucideIcon-QrOJWSAo.js",
+    "url": "assets/createLucideIcon-D0JDd8nH.js",
     "revision": null
   }, {
-    "url": "assets/clock-PzAPez_A.js",
+    "url": "assets/clock-jZzCgf4e.js",
     "revision": null
   }, {
-    "url": "assets/circle-check-aoVoIxvp.js",
+    "url": "assets/circle-check-B2aAlStM.js",
     "revision": null
   }, {
-    "url": "assets/calendar-BDaMH_WW.js",
+    "url": "assets/calendar-BOhivO4F.js",
     "revision": null
   }, {
-    "url": "assets/book-user-BUV0ZmGp.js",
+    "url": "assets/book-user-GJvRo8CI.js",
     "revision": null
   }, {
     "url": "assets/bazaarUtils-DukfKfhv.js",
@@ -197,7 +197,7 @@ define(['./workbox-619edae6'], (function (workbox) { 'use strict';
     "url": "assets/api-Bj8X5DJP.js",
     "revision": null
   }, {
-    "url": "assets/SmokeBackground-uKjDKyGe.js",
+    "url": "assets/SmokeBackground-D-_6jvBs.js",
     "revision": null
   }, {
     "url": "assets/SmokeBackground-BV_Wki_N.css",
@@ -206,28 +206,28 @@ define(['./workbox-619edae6'], (function (workbox) { 'use strict';
     "url": "assets/QuestbookSettingsView-jbgt23n2.css",
     "revision": null
   }, {
-    "url": "assets/QuestbookSettingsView-hIec-KlZ.js",
-    "revision": null
-  }, {
-    "url": "assets/QuestbookPipelineView-Dsqr280Z.js",
+    "url": "assets/QuestbookSettingsView-COjzuDUs.js",
     "revision": null
   }, {
     "url": "assets/QuestbookPipelineView-Dl1xV62t.css",
     "revision": null
   }, {
+    "url": "assets/QuestbookPipelineView-CZ57YslX.js",
+    "revision": null
+  }, {
     "url": "assets/QuestbookOnboardView-b0iJmk01.css",
     "revision": null
   }, {
-    "url": "assets/QuestbookOnboardView-Bt_NxcV4.js",
+    "url": "assets/QuestbookOnboardView-BaTydNLJ.js",
     "revision": null
   }, {
     "url": "assets/QuestbookInboxView-CbAUomJR.css",
     "revision": null
   }, {
-    "url": "assets/QuestbookInboxView-B5QLO-jN.js",
+    "url": "assets/QuestbookInboxView-CP7pPDpo.js",
     "revision": null
   }, {
-    "url": "assets/QuestbookDirectoryView-Bd24EUQG.js",
+    "url": "assets/QuestbookDirectoryView-CHlv26Km.js",
     "revision": null
   }, {
     "url": "assets/QuestbookDirectoryView-BZmyiEZX.css",
@@ -236,67 +236,67 @@ define(['./workbox-619edae6'], (function (workbox) { 'use strict';
     "url": "assets/QuestbookCalendarView-D9SaP0w1.css",
     "revision": null
   }, {
-    "url": "assets/QuestbookCalendarView-C42Vkxhj.js",
+    "url": "assets/QuestbookCalendarView-BztRjLSU.js",
     "revision": null
   }, {
-    "url": "assets/QuestbookActivityView-BkjTSP8y.js",
+    "url": "assets/QuestbookActivityView-BxZEYGxM.js",
     "revision": null
   }, {
     "url": "assets/QuestbookActivityView-BMi_lZwG.css",
     "revision": null
   }, {
-    "url": "assets/PricingView-BZO7vxTc.css",
+    "url": "assets/PricingView-fVJUgFtx.js",
     "revision": null
   }, {
-    "url": "assets/PricingView-B2v9zc99.js",
+    "url": "assets/PricingView-Bc6epDoY.css",
     "revision": null
   }, {
-    "url": "assets/PresentationView-aNVaxxIZ.js",
+    "url": "assets/PresentationView-Cp4Pyomq.js",
     "revision": null
   }, {
     "url": "assets/PresentationView-CO0-vhsL.css",
     "revision": null
   }, {
-    "url": "assets/ClientVaultView-Csyiul_T.js",
-    "revision": null
-  }, {
-    "url": "assets/ClientTasksView-DXyeIEZ2.js",
+    "url": "assets/ClientVaultView-Df9gLvVs.js",
     "revision": null
   }, {
     "url": "assets/ClientTasksView-D20vEXKn.css",
     "revision": null
   }, {
-    "url": "assets/ClientMessagesView-8osj4A8H.js",
+    "url": "assets/ClientTasksView-CY_6HnCN.js",
     "revision": null
   }, {
-    "url": "assets/ClientBillingView-B8gW66hX.js",
+    "url": "assets/ClientMessagesView-DZtGKEpP.js",
     "revision": null
   }, {
-    "url": "assets/BazaarProductsView-rjTRCaK6.js",
+    "url": "assets/ClientBillingView-yaM0MLpi.js",
     "revision": null
   }, {
     "url": "assets/BazaarProductsView-KFegLKiT.css",
     "revision": null
   }, {
+    "url": "assets/BazaarProductsView-Ci9enYjI.js",
+    "revision": null
+  }, {
     "url": "assets/BazaarProcurementView-tSWx5m_z.css",
     "revision": null
   }, {
-    "url": "assets/BazaarProcurementView--XoGuTLj.js",
+    "url": "assets/BazaarProcurementView-DQYfh-hs.js",
     "revision": null
   }, {
     "url": "assets/BazaarPosView-DNDWkyy-.css",
     "revision": null
   }, {
-    "url": "assets/BazaarPosView-CkMK2Hww.js",
+    "url": "assets/BazaarPosView-Cv2UGgA0.js",
     "revision": null
   }, {
     "url": "assets/BazaarOrdersView-DPnI-GTJ.css",
     "revision": null
   }, {
-    "url": "assets/BazaarOrdersView-D8NAGBb3.js",
+    "url": "assets/BazaarOrdersView-DJBL4fUV.js",
     "revision": null
   }, {
-    "url": "assets/BazaarDashView-Bb1QB-ob.js",
+    "url": "assets/BazaarDashView-DxeTSc6B.js",
     "revision": null
   }, {
     "url": "assets/BazaarDashView-BaL067AE.css",
