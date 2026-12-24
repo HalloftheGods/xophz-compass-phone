@@ -476,78 +476,25 @@ class Xophz_Compass_Phone_Auth_Rest {
 	}
 
 	public function handle_stripe_checkout( WP_REST_Request $request ) {
-		$price = (float) $request->get_param( 'price' );
-		$license = sanitize_text_field( (string) $request->get_param( 'license' ) );
-		$tier_param = sanitize_key( (string) ( $request->get_param( 'tier' ) ?: $request->get_param( 'tier_id' ) ) );
-		$success_url = esc_url_raw( (string) $request->get_param( 'success_url' ) );
-		$cancel_url = esc_url_raw( (string) $request->get_param( 'cancel_url' ) );
-
-		// Detect Plan / Service Mode: Defaults to 'whiteglove'
-		$plan_param = sanitize_key( (string) (
-			$request->get_param( 'plan' ) ?:
-			$request->get_param( 'tier_type' ) ?:
-			$request->get_param( 'service' ) ?:
-			$request->get_param( 'type' ) ?:
-			( in_array( $request->get_param( 'mode' ), array( 'diy', 'selfhost', 'self-host', 'whiteglove', 'concierge', 'done-for-you', 'doneforyou' ), true ) ? $request->get_param( 'mode' ) : '' )
-		) );
-		$is_diy = in_array( $plan_param, array( 'diy', 'selfhost', 'self-host', 'bare' ), true );
-
-		// Known Tesseract hosting tier catalog (DIY vs White Glove Done-For-You)
-		$tier_catalog = array(
-			'quantum'            => array( 'name' => 'Quantum', 'diy_price' => 14.99, 'white_glove_price' => 149.00, 'hours' => 1 ),
-			'bronze'             => array( 'name' => 'Bronze', 'diy_price' => 34.99, 'white_glove_price' => 299.00, 'hours' => 2 ),
-			'silver'             => array( 'name' => 'Silver', 'diy_price' => 74.99, 'white_glove_price' => 399.00, 'hours' => 3 ),
-			'silver-enhanced'    => array( 'name' => 'Silver Enhanced', 'diy_price' => 99.99, 'white_glove_price' => 599.00, 'hours' => 4 ),
-			'gold'               => array( 'name' => 'Gold', 'diy_price' => 129.99, 'white_glove_price' => 799.00, 'hours' => 5 ),
-			'gold-enhanced'      => array( 'name' => 'Gold Enhanced', 'diy_price' => 242.40, 'white_glove_price' => 999.00, 'hours' => 6 ),
-			'platinum'           => array( 'name' => 'Platinum', 'diy_price' => 299.00, 'white_glove_price' => 1299.00, 'hours' => 8 ),
-			'platinum-enhanced'  => array( 'name' => 'Platinum Enhanced', 'diy_price' => 420.42, 'white_glove_price' => 1799.00, 'hours' => 10 ),
-			'uranium'            => array( 'name' => 'Uranium', 'diy_price' => 650.00, 'white_glove_price' => 2499.00, 'hours' => 15 ),
-			'titanium'           => array( 'name' => 'Titanium', 'diy_price' => 1250.00, 'white_glove_price' => 3499.00, 'hours' => 20 ),
-			'palladium'          => array( 'name' => 'Palladium', 'diy_price' => 2499.00, 'white_glove_price' => 4999.00, 'hours' => 30 ),
-			'palladium-enhanced' => array( 'name' => 'Palladium Enhanced', 'diy_price' => 4999.00, 'white_glove_price' => 4999.00, 'hours' => 30 ),
-			'rhodium'            => array( 'name' => 'Rhodium', 'diy_price' => 7500.00, 'white_glove_price' => 7500.00, 'hours' => 40 ),
-			'iridium'            => array( 'name' => 'Iridium', 'diy_price' => 10000.00, 'white_glove_price' => 10000.00, 'hours' => 50 ),
-			// WPMU DEV Dedicated Hosting Plan Aliases
-			'bronze-plus'        => array( 'name' => 'Bronze Plus', 'diy_price' => 15.00, 'white_glove_price' => 299.00, 'hours' => 2 ),
-			'bronze-max'         => array( 'name' => 'Bronze Max', 'diy_price' => 23.00, 'white_glove_price' => 299.00, 'hours' => 2 ),
-			'silver-plus'        => array( 'name' => 'Silver Plus', 'diy_price' => 35.00, 'white_glove_price' => 399.00, 'hours' => 3 ),
-			'silver-max'         => array( 'name' => 'Silver Max', 'diy_price' => 45.00, 'white_glove_price' => 599.00, 'hours' => 4 ),
-			'gold-plus'          => array( 'name' => 'Gold Plus', 'diy_price' => 150.00, 'white_glove_price' => 999.00, 'hours' => 6 ),
-			'platinum-plus'      => array( 'name' => 'Platinum Plus', 'diy_price' => 200.00, 'white_glove_price' => 1799.00, 'hours' => 10 ),
-			'uranium-plus'       => array( 'name' => 'Uranium Plus', 'diy_price' => 300.00, 'white_glove_price' => 2499.00, 'hours' => 15 ),
-			// Chemical X Interactive Architecture Vault
-			'chemical-x/standard' => array( 'name' => 'Chemical X: Standard Vault Access', 'diy_price' => 27.00, 'white_glove_price' => 27.00, 'hours' => 0 ),
-			'chemical-x-standard' => array( 'name' => 'Chemical X: Standard Vault Access', 'diy_price' => 27.00, 'white_glove_price' => 27.00, 'hours' => 0 ),
-			'chemical-x/master'   => array( 'name' => 'Chemical X: VIP Master Bundle', 'diy_price' => 47.00, 'white_glove_price' => 47.00, 'hours' => 0 ),
-			'chemical-x-master'   => array( 'name' => 'Chemical X: VIP Master Bundle', 'diy_price' => 47.00, 'white_glove_price' => 47.00, 'hours' => 0 ),
-			'chemical-x/vip'      => array( 'name' => 'Chemical X: VIP Master Bundle', 'diy_price' => 47.00, 'white_glove_price' => 47.00, 'hours' => 0 ),
-		);
-
-		if ( ! empty( $tier_param ) && isset( $tier_catalog[ $tier_param ] ) ) {
-			$entry = $tier_catalog[ $tier_param ];
-			if ( $is_diy ) {
-				if ( empty( $price ) ) {
-					$price = $entry['diy_price'];
-				}
-				if ( empty( $license ) ) {
-					$license = 'Tesseract ' . $entry['name'] . 'BOX - DIY Bare Hosting';
-				}
-			} else {
-				// Default to White Glove (Done for You)
-				if ( empty( $price ) ) {
-					$price = $entry['white_glove_price'];
-				}
-				if ( empty( $license ) ) {
-					$hours_label = ! empty( $entry['hours'] ) ? ' (' . $entry['hours'] . 'h Support)' : '';
-					$license = 'Tesseract ' . $entry['name'] . 'BOX - White Glove Concierge' . $hours_label;
-				}
+		if ( ! class_exists( 'Xophz_Compass_Checkout_Catalog' ) ) {
+			$catalog_file = dirname( __DIR__, 2 ) . '/xophz-compass/includes/core/class-compass-checkout-catalog.php';
+			if ( ! file_exists( $catalog_file ) ) {
+				return new WP_Error( 'checkout_unavailable', 'Checkout is not available right now.', array( 'status' => 503 ) );
 			}
+			require_once $catalog_file;
 		}
 
-		if ( empty( $price ) || empty( $license ) ) {
-			return new WP_Error( 'invalid_params', 'Price and license parameters (or a valid tier parameter) are required.', array( 'status' => 400 ) );
+		$product = Xophz_Compass_Checkout_Catalog::resolve_request( $request );
+		if ( is_wp_error( $product ) ) {
+			return $product;
 		}
+
+		$price       = $product['price'];
+		$license     = $product['license'];
+		$tier_param  = $product['tier'];
+		$is_diy      = $product['is_diy'];
+		$success_url = esc_url_raw( (string) $request->get_param( 'success_url' ) );
+		$cancel_url  = esc_url_raw( (string) $request->get_param( 'cancel_url' ) );
 
 		if ( empty( $success_url ) ) {
 			$tier_query = ! empty( $tier_param ) ? '&tier=' . urlencode( $tier_param ) : '';
@@ -563,14 +510,12 @@ class Xophz_Compass_Phone_Auth_Rest {
 
 		// Delegate to Bazaar Checkout Service if active for unified session & ad-hoc ledger logging
 		if ( class_exists( 'Xophz_Bazaar_Checkout_Service' ) ) {
-			$license_lower = strtolower( $license );
-			$is_sub = ( strpos( $license_lower, 'monthly' ) !== false || strpos( $license_lower, 'engine' ) !== false || strpos( $license_lower, 'castle' ) !== false || strpos( $license_lower, 'sovereign' ) !== false || $price >= 99 );
 			$payload = array(
 				'price'        => $price,
 				'license'      => $license,
-				'product_name' => 'My Compass - ' . $license,
-				'mode'         => $is_sub ? 'subscription' : 'payment',
-				'is_diy'       => $is_diy,
+				'product_name' => $product['product_name'],
+				'mode'         => $product['recurring'] ? 'subscription' : 'payment',
+				'is_diy'       => $product['setup_fee'] <= 0,
 				'success_url'  => $success_url,
 				'cancel_url'   => $cancel_url,
 				'metadata'     => array(
@@ -615,14 +560,13 @@ class Xophz_Compass_Phone_Auth_Rest {
 		}
 
 		$unit_amount = (int) round( $price * 100 ); // Amount in cents
-		$license_lower = strtolower( $license );
-		$is_subscription = ( strpos( $license_lower, 'monthly' ) !== false || strpos( $license_lower, 'engine' ) !== false || strpos( $license_lower, 'castle' ) !== false || strpos( $license_lower, 'sovereign' ) !== false || $price >= 99 );
-		$is_castle = ( strpos( $license_lower, 'castle' ) !== false || strpos( $license_lower, 'enterprise' ) !== false || $price >= 3000 );
+		$is_subscription = $product['recurring'];
+		$is_castle = 0 === strpos( $license, 'Castle in the Cloud' );
 		$mode = $is_subscription ? 'subscription' : 'payment';
 
 		$body = array(
 			'line_items[0][price_data][currency]' => 'usd',
-			'line_items[0][price_data][product_data][name]' => 'My Compass - ' . $license,
+			'line_items[0][price_data][product_data][name]' => $product['product_name'],
 			'line_items[0][price_data][product_data][tax_code]' => 'txcd_10103000',
 			'line_items[0][price_data][unit_amount]' => $unit_amount,
 			'line_items[0][quantity]' => 1,
@@ -636,11 +580,11 @@ class Xophz_Compass_Phone_Auth_Rest {
 		}
 
 		// For White Glove service, add the one-time setup & onboarding fee ($749)
-		if ( ! $is_diy ) {
+		if ( $product['setup_fee'] > 0 ) {
 			$body['line_items[1][price_data][currency]']          = 'usd';
 			$body['line_items[1][price_data][product_data][name]'] = 'White Glove Setup & Onboarding Fee';
 			$body['line_items[1][price_data][product_data][tax_code]'] = 'txcd_10103000';
-			$body['line_items[1][price_data][unit_amount]']        = 74900; // $749.00 in cents
+			$body['line_items[1][price_data][unit_amount]']        = (int) round( $product['setup_fee'] * 100 );
 			$body['line_items[1][quantity]']                       = 1;
 		}
 
@@ -653,7 +597,7 @@ class Xophz_Compass_Phone_Auth_Rest {
 			$body['subscription_data[metadata][contract_term]'] = '6_months_enterprise';
 		}
 
-		$setup_fee = $is_diy ? 0.0 : 749.0;
+		$setup_fee = $product['setup_fee'];
 		if ( class_exists( 'Xophz_Compass_Stripe_Compliance' ) ) {
 			$body = Xophz_Compass_Stripe_Compliance::apply_to_flat_body( $body, array(
 				'mode'      => $mode,
