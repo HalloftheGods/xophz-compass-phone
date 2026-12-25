@@ -3,7 +3,7 @@
  * Plugin Name:       My Compass Phone App
  * Plugin URI:        https://phone.mycompassconsulting.com
  * Description:       Standalone backend and router for the My Compass Phone web app.
- * Version:           26.12.4
+ * Version:           26.12.25-86
  * Author:            My Compass Consulting
  * Author URI:        https://mycompassconsulting.com/
  * Category:          Castle Walls
@@ -14,7 +14,7 @@ if ( ! defined( 'WPINC' ) ) {
 	die;
 }
 
-define( 'XOPHZ_COMPASS_PHONE_VERSION', '26.12.4' );
+define( 'XOPHZ_COMPASS_PHONE_VERSION', '26.12.25-86' );
 define( 'XOPHZ_COMPASS_PHONE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'XOPHZ_COMPASS_PHONE_URL', plugin_dir_url( __FILE__ ) );
 
